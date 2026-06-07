@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK 2 · Bài 3 · 左边那个红色的是我的</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a2e;
+  --red: #c0392b;
+  --red-light: #e74c3c;
+  --gold: #d4a843;
+  --gold-light: #f0c96a;
+  --cream: #fdf6ec;
+  --paper: #fff9f0;
+  --green: #27ae60;
+  --blue: #2980b9;
+  --pink: #e91e8c;
+  --purple: #8e44ad;
+  --gray: #95a5a6;
+  --border: rgba(192,57,43,0.18);
+  --shadow: 0 4px 24px rgba(26,26,46,0.10);
+  --font-kai: 'KaiTi', '楷体', 'STKaiti', 'Noto Serif SC', serif;
+  --font-body: 'Be Vietnam Pro', sans-serif;
+  --transition: all 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===================== HEADER ===================== */
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #c0392b 100%);
+  color: white;
+  padding: 64px 24px 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '左边那个红色的是我的';
+  position: absolute;
+  font-family: var(--font-kai);
+  font-size: 120px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.04);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 8px;
+}
+.hero-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  animation: fadeSlideDown 0.6s ease both;
+}
+.hero h1 {
+  font-family: var(--font-kai);
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 700;
+  margin-bottom: 10px;
+  animation: fadeSlideDown 0.7s ease 0.1s both;
+}
+.hero-pinyin {
+  font-size: 16px;
+  opacity: 0.75;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  animation: fadeSlideDown 0.7s ease 0.2s both;
+}
+.hero-viet {
+  font-size: 15px;
+  opacity: 0.6;
+  margin-bottom: 28px;
+  animation: fadeSlideDown 0.7s ease 0.25s both;
+}
+
+/* ===================== NAV ===================== */
+.nav-bar {
+  background: white;
+  border-bottom: 2px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 0;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex-shrink: 0;
+  padding: 14px 18px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.nav-btn:hover { color: var(--red); }
+.nav-btn.active { color: var(--red); border-bottom-color: var(--red); }
+
+/* ===================== SECTIONS ===================== */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 56px 24px;
+  display: none;
+  animation: sectionIn 0.5s ease both;
+}
+.section.active { display: block; }
+
+@keyframes sectionIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+  font-family: var(--font-kai);
+  font-size: 32px;
+  color: var(--red);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--red), transparent);
+  margin-left: 8px;
+}
+.section-sub {
+  font-size: 14px;
+  color: var(--gray);
+  margin-bottom: 36px;
+}
+
+/* ===================== VOCAB CARDS (Khởi động) ===================== */
+.warmup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  margin-bottom: 48px;
+}
+.word-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  animation: cardPop 0.4s ease both;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.word-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--red), var(--gold));
+  opacity: 0;
+  transition: var(--transition);
+}
+.word-card:hover {
+  transform: translateY(-6px) scale(1.04);
+  border-color: var(--red);
+  box-shadow: 0 12px 32px rgba(192,57,43,0.2);
+}
+.word-card:hover::before { opacity: 0.08; }
+.word-card .emoji {
+  font-size: 36px;
+  margin-bottom: 10px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.word-card:hover .emoji { transform: scale(1.2) rotate(5deg); }
+.word-card .hanzi {
+  font-family: var(--font-kai);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+  margin-bottom: 4px;
+}
+.word-card .pinyin {
+  font-size: 12px;
+  color: var(--red);
+  display: block;
+  margin-bottom: 2px;
+}
+.word-card .viet {
+  font-size: 11px;
+  color: var(--gray);
+  display: block;
+}
+
+@keyframes cardPop {
+  from { opacity: 0; transform: scale(0.8) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Match exercise */
+.match-title {
+  font-family: var(--font-kai);
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.match-col { display: flex; flex-direction: column; gap: 10px; }
+.match-item {
+  padding: 14px 18px;
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: var(--font-kai);
+  font-size: 20px;
+  text-align: center;
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  user-select: none;
+}
+.match-item:hover { border-color: var(--red); transform: scale(1.03); }
+.match-item.selected { background: var(--red); color: white; border-color: var(--red); transform: scale(1.05); }
+.match-item.matched { background: var(--green); color: white; border-color: var(--green); pointer-events: none; }
+.match-item.wrong { background: #fee2e2; border-color: #ef4444; animation: shake 0.4s ease; }
+.match-img-item { display: flex; align-items: center; gap: 10px; justify-content: center; font-size: 32px; }
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* ===================== NEW WORDS ===================== */
+.vocab-list { display: flex; flex-direction: column; gap: 24px; }
+.vocab-item {
+  background: white;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  animation: fadeSlideUp 0.4s ease both;
+}
+.vocab-item:hover { transform: translateX(6px); border-color: var(--red); }
+.vocab-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px 28px;
+  flex-wrap: wrap;
+}
+.vocab-hanzi {
+  font-family: var(--font-kai);
+  font-size: 52px;
+  color: var(--red);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.vocab-info { flex: 1; min-width: 200px; }
+.vocab-pinyin { font-size: 18px; color: var(--red-light); font-weight: 600; margin-bottom: 4px; }
+.vocab-hv { font-size: 13px; color: var(--gold); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+.vocab-pos { display: inline-block; background: rgba(192,57,43,0.1); color: var(--red); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; }
+.vocab-meaning { font-size: 15px; font-weight: 500; color: var(--ink); }
+.vocab-example {
+  background: var(--paper);
+  padding: 16px 28px;
+  border-top: 1px solid var(--border);
+}
+.vocab-example p { font-family: var(--font-kai); font-size: 17px; color: var(--ink); margin-bottom: 4px; }
+.vocab-example .ex-pinyin { font-size: 13px; color: var(--red-light); margin-bottom: 3px; }
+.vocab-example .ex-viet { font-size: 13px; color: #666; }
+.vocab-expand {
+  padding: 14px 28px;
+  background: rgba(212,168,67,0.08);
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.vocab-expand-label { font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 1px; margin-right: 4px; }
+.expand-tag {
+  background: white;
+  border: 1.5px solid var(--gold);
+  color: var(--ink);
+  font-family: var(--font-kai);
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  cursor: default;
+  transition: var(--transition);
+}
+.expand-tag:hover { background: var(--gold); color: white; transform: scale(1.05); }
+
+/* ===================== FLASHCARDS ===================== */
+.flashcard-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+.flashcard-wrap {
+  perspective: 1000px;
+  width: 320px;
+  height: 200px;
+  cursor: pointer;
+}
+.flashcard {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(.4,0,.2,1);
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.fc-front, .fc-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+.fc-front {
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+  color: white;
+}
+.fc-front .hanzi-big {
+  font-family: var(--font-kai);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+}
+.fc-front .hint { font-size: 12px; opacity: 0.7; margin-top: 12px; letter-spacing: 2px; }
+.fc-back {
+  background: white;
+  border: 3px solid var(--red);
+  transform: rotateY(180deg);
+}
+.fc-back .pinyin-big { font-size: 22px; color: var(--red); font-weight: 700; margin-bottom: 8px; }
+.fc-back .meaning-big { font-size: 16px; color: var(--ink); font-weight: 600; text-align: center; }
+.fc-back .pos-tag { font-size: 11px; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+
+.fc-nav { display: flex; align-items: center; gap: 20px; }
+.fc-btn {
+  background: white;
+  border: 2px solid var(--red);
+  color: var(--red);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fc-btn:hover { background: var(--red); color: white; transform: scale(1.1); }
+.fc-counter { font-size: 14px; color: var(--gray); font-weight: 600; }
+.fc-progress {
+  width: 320px;
+  height: 4px;
+  background: rgba(192,57,43,0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.fc-progress-bar {
+  height: 100%;
+  background: var(--red);
+  transition: width 0.5s ease;
+  border-radius: 4px;
+}
+
+/* Word Match */
+.match-game-area { margin-top: 40px; }
+.match-game-title {
+  font-family: var(--font-kai);
+  font-size: 22px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.match-score-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.score-display {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray);
+}
+.score-num { color: var(--red); font-size: 20px; }
+.btn-restart {
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-restart:hover { background: var(--red-light); transform: scale(1.05); }
+.word-match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.match-left, .match-right { display: flex; flex-direction: column; gap: 10px; }
+.match-chip {
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 18px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  background: white;
+  transition: var(--transition);
+  user-select: none;
+  font-family: var(--font-kai);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.match-chip:hover:not(.matched):not(.wrong) { border-color: var(--red); transform: scale(1.04); color: var(--red); }
+.match-chip.selected { background: var(--red); color: white; border-color: var(--red); transform: scale(1.06); }
+.match-chip.matched { background: #d4edda; color: #155724; border-color: #28a745; pointer-events: none; }
+.match-chip.wrong { background: #fee2e2; color: #c0392b; border-color: #e74c3c; animation: shake 0.3s ease; }
+.match-chip.right-side { font-family: var(--font-body); font-size: 14px; }
+.match-complete-msg {
+  text-align: center;
+  padding: 20px;
+  font-size: 18px;
+  color: var(--green);
+  font-weight: 700;
+  display: none;
+}
+.match-complete-msg.show { display: block; animation: fadeSlideUp 0.4s ease; }
+
+/* ===================== GRAMMAR ===================== */
+.grammar-block {
+  background: white;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  margin-bottom: 32px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  animation: fadeSlideUp 0.4s ease both;
+}
+.grammar-header {
+  background: linear-gradient(135deg, #1a1a2e, #2c3e50);
+  color: white;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.grammar-num {
+  width: 36px;
+  height: 36px;
+  background: var(--gold);
+  color: var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.grammar-header h3 {
+  font-family: var(--font-kai);
+  font-size: 20px;
+  font-weight: 700;
+}
+.grammar-header p { font-size: 13px; opacity: 0.75; margin-top: 2px; }
+.grammar-body { padding: 24px 28px; }
+.grammar-rule {
+  background: var(--paper);
+  border-left: 4px solid var(--red);
+  padding: 14px 18px;
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 18px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #444;
+}
+.grammar-pattern {
+  font-family: var(--font-kai);
+  font-size: 22px;
+  color: var(--red);
+  background: rgba(192,57,43,0.08);
+  padding: 12px 20px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.grammar-examples { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.ex-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+.ex-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red);
+  background: rgba(192,57,43,0.1);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.ex-content .zh { font-family: var(--font-kai); font-size: 18px; color: var(--ink); }
+.ex-content .py { font-size: 12px; color: var(--red-light); margin: 2px 0; }
+.ex-content .vt { font-size: 12px; color: #777; }
+
+/* Grammar exercises */
+.exercise-block {
+  background: rgba(212,168,67,0.08);
+  border-radius: 14px;
+  padding: 20px 24px;
+  border: 1.5px solid rgba(212,168,67,0.3);
+}
+.ex-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.fill-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-family: var(--font-kai);
+  font-size: 17px;
+}
+.fill-blank {
+  border: none;
+  border-bottom: 2px solid var(--red);
+  background: transparent;
+  font-family: var(--font-kai);
+  font-size: 17px;
+  width: 80px;
+  text-align: center;
+  outline: none;
+  padding: 2px 4px;
+  color: var(--ink);
+  transition: var(--transition);
+}
+.fill-blank:focus { border-bottom-color: var(--gold); background: rgba(212,168,67,0.1); }
+.fill-blank.correct { border-bottom-color: var(--green); color: var(--green); }
+.fill-blank.wrong { border-bottom-color: var(--red-light); color: var(--red-light); }
+.check-ex-btn {
+  background: var(--ink);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 22px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 12px;
+}
+.check-ex-btn:hover { background: var(--red); transform: scale(1.05); }
+.ex-feedback { margin-top: 10px; font-size: 13px; font-weight: 600; display: none; }
+.ex-feedback.show { display: block; }
+.ex-feedback.correct { color: var(--green); }
+.ex-feedback.wrong { color: var(--red); }
+
+/* ===================== DIALOGUE ===================== */
+.dialogue-block {
+  background: white;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 32px;
+  animation: fadeSlideUp 0.4s ease both;
+}
+.dialogue-header {
+  background: linear-gradient(90deg, var(--red), #e74c3c);
+  color: white;
+  padding: 16px 24px;
+  font-family: var(--font-kai);
+  font-size: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.audio-btn {
+  background: rgba(255,255,255,0.2);
+  border: 2px solid rgba(255,255,255,0.5);
+  color: white;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.audio-btn:hover { background: rgba(255,255,255,0.35); transform: scale(1.05); }
+.audio-btn.playing { background: rgba(255,255,255,0.4); }
+.chat-area { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.chat-bubble {
+  display: flex;
+  gap: 14px;
+  animation: bubbleIn 0.4s ease both;
+}
+.chat-bubble.right { flex-direction: row-reverse; }
+@keyframes bubbleIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.avatar.a { background: linear-gradient(135deg, var(--red), #e74c3c); }
+.avatar.b { background: linear-gradient(135deg, #2980b9, #3498db); }
+.bubble-content {
+  max-width: 70%;
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  border-top-left-radius: 4px;
+  padding: 14px 18px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.chat-bubble.right .bubble-content {
+  background: linear-gradient(135deg, rgba(192,57,43,0.08), rgba(231,76,60,0.05));
+  border-top-left-radius: 18px;
+  border-top-right-radius: 4px;
+  border-color: rgba(192,57,43,0.2);
+}
+.bubble-zh { font-family: var(--font-kai); font-size: 18px; color: var(--ink); margin-bottom: 4px; }
+.bubble-py { font-size: 12px; color: var(--red-light); margin-bottom: 3px; }
+.bubble-vt { font-size: 12px; color: #777; }
+
+/* ===================== EXERCISES ===================== */
+.exercises-section { display: flex; flex-direction: column; gap: 32px; }
+.ex-card {
+  background: white;
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  animation: fadeSlideUp 0.4s ease both;
+}
+.ex-card-header {
+  background: linear-gradient(90deg, #1a1a2e, #2c3e50);
+  color: white;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ex-type-badge {
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.ex-card-header h3 {
+  font-family: var(--font-kai);
+  font-size: 18px;
+  font-weight: 700;
+}
+.ex-card-body { padding: 24px; }
+
+/* Fill in the blank */
+.fill-sentence {
+  font-family: var(--font-kai);
+  font-size: 20px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  line-height: 1.8;
+}
+.word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.word-chip {
+  background: rgba(192,57,43,0.08);
+  border: 2px solid rgba(192,57,43,0.2);
+  color: var(--red);
+  font-family: var(--font-kai);
+  font-size: 16px;
+  padding: 6px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+}
+.word-chip:hover { background: var(--red); color: white; border-color: var(--red); transform: scale(1.05); }
+.word-chip.used { opacity: 0.3; pointer-events: none; }
+.fill-input {
+  border: none;
+  border-bottom: 2.5px solid var(--red);
+  background: transparent;
+  font-family: var(--font-kai);
+  font-size: 20px;
+  width: 100px;
+  text-align: center;
+  outline: none;
+  padding: 2px 8px;
+  color: var(--ink);
+}
+.fill-input.correct { border-bottom-color: var(--green); color: var(--green); }
+.fill-input.incorrect { border-bottom-color: var(--red-light); color: var(--red-light); }
+
+/* Arrange words */
+.arrange-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  min-height: 50px;
+}
+.arrange-chip {
+  background: white;
+  border: 2px solid var(--border);
+  color: var(--ink);
+  font-family: var(--font-kai);
+  font-size: 18px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.arrange-chip:hover { border-color: var(--red); color: var(--red); transform: scale(1.06); }
+.arrange-chip.selected { background: var(--red); color: white; border-color: var(--red); opacity: 0.5; }
+.answer-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 50px;
+  background: var(--paper);
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+.answer-slot {
+  background: white;
+  border: 2px solid var(--red);
+  color: var(--ink);
+  font-family: var(--font-kai);
+  font-size: 18px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  animation: chipIn 0.2s ease;
+}
+.answer-slot:hover { background: rgba(192,57,43,0.08); }
+@keyframes chipIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+/* Connect pairs */
+.connect-area { position: relative; }
+.connect-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.connect-col { display: flex; flex-direction: column; gap: 10px; }
+.connect-item {
+  padding: 14px 18px;
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+}
+.connect-item:hover:not(.matched) { border-color: var(--red); transform: scale(1.03); }
+.connect-item.selected { background: var(--red); color: white; border-color: var(--red); transform: scale(1.04); }
+.connect-item.matched { background: #d4edda; color: #155724; border-color: #28a745; pointer-events: none; }
+.connect-item.wrong { animation: shake 0.3s ease; border-color: var(--red-light); background: #fee2e2; }
+.connect-item .zh { font-family: var(--font-kai); font-size: 18px; }
+.connect-item .detail { font-size: 12px; color: var(--gray); margin-top: 2px; }
+.connect-item.matched .detail { color: #155724; }
+
+/* ===================== UTILS ===================== */
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-check {
+  background: linear-gradient(135deg, var(--red), #e74c3c);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 16px rgba(192,57,43,0.3);
+}
+.btn-check:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(192,57,43,0.4); }
+.btn-reset {
+  background: white;
+  color: var(--gray);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-left: 10px;
+}
+.btn-reset:hover { border-color: var(--gray); transform: scale(1.03); }
+
+.result-msg {
+  margin-top: 14px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  display: none;
+  animation: fadeSlideUp 0.3s ease;
+}
+.result-msg.show { display: block; }
+.result-msg.correct { background: #d4edda; color: #155724; border: 1.5px solid #28a745; }
+.result-msg.partial { background: #fff3cd; color: #856404; border: 1.5px solid var(--gold); }
+.result-msg.incorrect { background: #fee2e2; color: #c0392b; border: 1.5px solid var(--red); }
+
+.color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-kai);
+  font-size: 16px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  margin: 4px;
+}
+.color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+footer {
+  text-align: center;
+  padding: 32px;
+  font-size: 13px;
+  color: var(--gray);
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .warmup-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  .word-match-grid { grid-template-columns: 1fr; }
+  .connect-pairs { grid-template-columns: 1fr; }
+  .vocab-hanzi { font-size: 38px; }
+  .match-grid { grid-template-columns: 1fr; }
+  .fc-progress, .flashcard-wrap { width: 280px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">HSK 2 · Bài 3</div>
+  <h1>左边那个红色的是我的</h1>
+  <div class="hero-pinyin">Zuǒbian nàge hóngsè de shì wǒ de</div>
+  <div class="hero-viet">Cái màu đỏ bên trái là của tôi</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('warmup')">🔥 Khởi Động</button>
+    <button class="nav-btn" onclick="showSection('vocab')">📖 Từ Mới</button>
+    <button class="nav-btn" onclick="showSection('flashcard')">🃏 Thẻ Nhớ</button>
+    <button class="nav-btn" onclick="showSection('grammar')">📐 Ngữ Pháp</button>
+    <button class="nav-btn" onclick="showSection('dialogue')">💬 Hội Thoại</button>
+    <button class="nav-btn" onclick="showSection('exercises')">✏️ Luyện Tập</button>
+  </div>
+</nav>
+
+<!-- ===================== SECTION 1: KHỞI ĐỘNG ===================== -->
+<section id="warmup" class="section active">
+  <div class="section-title">🔥 Khởi Động</div>
+  <p class="section-sub">Nhận biết từ vựng qua thẻ hình ảnh · Ghép từ với ảnh minh họa</p>
+
+  <div class="warmup-grid" id="warmupGrid"></div>
+
+  <!-- Match exercise -->
+  <div class="match-title">🖼️ Ghép từ với hình ảnh tương ứng</div>
+  <div id="matchSection"></div>
+</section>
+
+<!-- ===================== SECTION 2: TỪ MỚI ===================== -->
+<section id="vocab" class="section">
+  <div class="section-title">📖 Từ Mới</div>
+  <p class="section-sub">Chữ Hán · Pinyin · Hán Việt · Từ loại · Nghĩa · Ví dụ · Mở rộng</p>
+  <div class="vocab-list" id="vocabList"></div>
+</section>
+
+<!-- ===================== SECTION 3: THẺ NHỚ ===================== -->
+<section id="flashcard" class="section">
+  <div class="section-title">🃏 Thẻ Nhớ</div>
+  <p class="section-sub">Click vào thẻ để lật · Xem pinyin và nghĩa tiếng Việt</p>
+
+  <div class="flashcard-area">
+    <div class="flashcard-wrap" onclick="flipCard()">
+      <div class="flashcard" id="mainCard">
+        <div class="fc-front">
+          <span class="hanzi-big" id="fcHanzi">手表</span>
+          <span class="hint">👆 Click để lật</span>
+        </div>
+        <div class="fc-back">
+          <div class="pos-tag" id="fcPos">n.</div>
+          <div class="pinyin-big" id="fcPinyin">shǒu biǎo</div>
+          <div class="meaning-big" id="fcMeaning">đồng hồ đeo tay<br><small style="color:#999;font-size:13px">Hán Việt: Thủ Biểu</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-progress"><div class="fc-progress-bar" id="fcProgressBar" style="width:5%"></div></div>
+    <div class="fc-nav">
+      <button class="fc-btn" onclick="prevCard()">‹</button>
+      <div class="fc-counter"><span id="fcCurrent">1</span> / <span id="fcTotal">20</span></div>
+      <button class="fc-btn" onclick="nextCard()">›</button>
+    </div>
+  </div>
+
+  <!-- Word match game -->
+  <div class="match-game-area">
+    <div class="match-game-title">🎯 Ghép Từ — Nối chữ Hán với nghĩa tiếng Việt</div>
+    <div class="match-score-bar">
+      <div class="score-display">Điểm: <span class="score-num" id="matchScore">0</span> / <span id="matchTotal">8</span></div>
+      <button class="btn-restart" onclick="restartMatch()">🔄 Chơi lại</button>
+    </div>
+    <div class="word-match-grid">
+      <div class="match-left" id="matchLeft"></div>
+      <div class="match-right" id="matchRight"></div>
+    </div>
+    <div class="match-complete-msg" id="matchCompleteMsg">🎉 Xuất sắc! Bạn đã ghép đúng tất cả!</div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 4: NGỮ PHÁP ===================== -->
+<section id="grammar" class="section">
+  <div class="section-title">📐 Ngữ Pháp Trọng Điểm</div>
+  <p class="section-sub">3 điểm ngữ pháp quan trọng của bài 3 · Có bài tập vận dụng</p>
+  <div id="grammarContent"></div>
+</section>
+
+<!-- ===================== SECTION 5: HỘI THOẠI ===================== -->
+<section id="dialogue" class="section">
+  <div class="section-title">💬 Hội Thoại</div>
+  <p class="section-sub">4 đoạn hội thoại · Pinyin · Nghĩa tiếng Việt · File nghe đính kèm</p>
+  <div id="dialogueContent"></div>
+</section>
+
+<!-- ===================== SECTION 6: LUYỆN TẬP ===================== -->
+<section id="exercises" class="section">
+  <div class="section-title">✏️ Luyện Tập</div>
+  <p class="section-sub">Điền từ · Sắp xếp câu · Nối câu — Ba dạng bài tập tổng hợp</p>
+  <div class="exercises-section" id="exerciseContent"></div>
+</section>
+
+<footer>
+  HSK 2 · Bài 3 · 左边那个红色的是我的 · Designed for Vietnamese learners
+</footer>
+
+<script>
+// =========================================================
+// DATA
+// =========================================================
+
+const warmupWords = [
+  { hanzi: '手表', pinyin: 'shǒu biǎo', viet: 'Đồng hồ', emoji: '⌚' },
+  { hanzi: '报纸', pinyin: 'bào zhǐ', viet: 'Báo', emoji: '📰' },
+  { hanzi: '牛奶', pinyin: 'niú nǎi', viet: 'Sữa', emoji: '🥛' },
+  { hanzi: '房间', pinyin: 'fáng jiān', viet: 'Phòng', emoji: '🚪' },
+  { hanzi: '丈夫', pinyin: 'zhàng fu', viet: 'Chồng', emoji: '👨' },
+  { hanzi: '妻子', pinyin: 'qī zi', viet: 'Vợ', emoji: '👩' },
+  { hanzi: '蓝色', pinyin: 'lán sè', viet: 'Màu xanh lam', emoji: '🔵' },
+  { hanzi: '黄色', pinyin: 'huáng sè', viet: 'Màu vàng', emoji: '🟡' },
+  { hanzi: '白色', pinyin: 'bái sè', viet: 'Màu trắng', emoji: '⚪' },
+  { hanzi: '黑色', pinyin: 'hēi sè', viet: 'Màu đen', emoji: '⚫' },
+  { hanzi: '紫色', pinyin: 'zǐ sè', viet: 'Màu tím', emoji: '🟣' },
+  { hanzi: '粉色', pinyin: 'fěn sè', viet: 'Màu hồng', emoji: '🌸' },
+  { hanzi: '红色', pinyin: 'hóng sè', viet: 'Màu đỏ', emoji: '🔴' },
+  { hanzi: '绿色', pinyin: 'lǜ sè', viet: 'Màu xanh lá', emoji: '🟢' },
+  { hanzi: '千', pinyin: 'qiān', viet: 'Nghìn', emoji: '💯' },
+  { hanzi: '送', pinyin: 'sòng', viet: 'Giao/Tặng', emoji: '🎁' },
+  { hanzi: '颜色', pinyin: 'yán sè', viet: 'Màu sắc', emoji: '🎨' },
+  { hanzi: '旁边', pinyin: 'páng biān', viet: 'Bên cạnh', emoji: '↔️' },
+  { hanzi: '左边', pinyin: 'zuǒ biān', viet: 'Bên trái', emoji: '⬅️' },
+  { hanzi: '右边', pinyin: 'yòu biān', viet: 'Bên phải', emoji: '➡️' },
+  { hanzi: '一下', pinyin: 'yī xià', viet: 'Một cái (sau ĐT)', emoji: '👆' },
+  { hanzi: '真', pinyin: 'zhēn', viet: 'Thật sự', emoji: '✨' },
+];
+
+const flashcardData = [
+  { hanzi: '手表', pinyin: 'shǒu biǎo', pos: 'n.', meaning: 'đồng hồ đeo tay', hv: 'Thủ Biểu' },
+  { hanzi: '报纸', pinyin: 'bào zhǐ', pos: 'n.', meaning: 'báo (giấy)', hv: 'Báo Chỉ' },
+  { hanzi: '牛奶', pinyin: 'niú nǎi', pos: 'n.', meaning: 'sữa bò', hv: 'Ngưu Nãi' },
+  { hanzi: '千', pinyin: 'qiān', pos: 'num.', meaning: 'nghìn (1000)', hv: 'Thiên' },
+  { hanzi: '送', pinyin: 'sòng', pos: 'v.', meaning: 'giao / tặng / tiễn', hv: 'Tống' },
+  { hanzi: '一下', pinyin: 'yī xià', pos: 'num.-m.', meaning: 'dùng sau ĐT (thử/một chút)', hv: 'Nhất Hạ' },
+  { hanzi: '房间', pinyin: 'fáng jiān', pos: 'n.', meaning: 'phòng', hv: 'Phòng Gian' },
+  { hanzi: '丈夫', pinyin: 'zhàng fu', pos: 'n.', meaning: 'chồng', hv: 'Trượng Phu' },
+  { hanzi: '妻子', pinyin: 'qī zi', pos: 'n.', meaning: 'vợ', hv: 'Thê Tử' },
+  { hanzi: '旁边', pinyin: 'páng biān', pos: 'n.', meaning: 'bên cạnh', hv: 'Bàng Biên' },
+  { hanzi: '真', pinyin: 'zhēn', pos: 'adv.', meaning: 'thật sự / thực sự', hv: 'Chân' },
+  { hanzi: '粉色', pinyin: 'fěn sè', pos: 'n.', meaning: 'màu hồng', hv: 'Phấn Sắc' },
+  { hanzi: '颜色', pinyin: 'yán sè', pos: 'n.', meaning: 'màu sắc', hv: 'Nhan Sắc' },
+  { hanzi: '左边', pinyin: 'zuǒ biān', pos: 'n.', meaning: 'bên trái', hv: 'Tả Biên' },
+  { hanzi: '红色', pinyin: 'hóng sè', pos: 'n.', meaning: 'màu đỏ', hv: 'Hồng Sắc' },
+  { hanzi: '黑色', pinyin: 'hēi sè', pos: 'n.', meaning: 'màu đen', hv: 'Hắc Sắc' },
+  { hanzi: '白色', pinyin: 'bái sè', pos: 'n.', meaning: 'màu trắng', hv: 'Bạch Sắc' },
+  { hanzi: '蓝色', pinyin: 'lán sè', pos: 'n.', meaning: 'màu xanh lam', hv: 'Lam Sắc' },
+  { hanzi: '黄色', pinyin: 'huáng sè', pos: 'n.', meaning: 'màu vàng', hv: 'Hoàng Sắc' },
+  { hanzi: '绿色', pinyin: 'lǜ sè', pos: 'n.', meaning: 'màu xanh lá', hv: 'Lục Sắc' },
+];
+
+const matchPairs = [
+  { hanzi: '手表', viet: '⌚ đồng hồ' },
+  { hanzi: '报纸', viet: '📰 báo' },
+  { hanzi: '牛奶', viet: '🥛 sữa bò' },
+  { hanzi: '丈夫', viet: '👨 chồng' },
+  { hanzi: '妻子', viet: '👩 vợ' },
+  { hanzi: '房间', viet: '🚪 phòng' },
+  { hanzi: '左边', viet: '⬅️ bên trái' },
+  { hanzi: '旁边', viet: '↔️ bên cạnh' },
+];
+
+const vocabData = [
+  {
+    hanzi: '手表', pinyin: 'shǒu biǎo', hv: 'Thủ Biểu', pos: 'n.', meaning: 'đồng hồ đeo tay',
+    example: { zh: '这块手表是你的吗？', py: 'Zhè kuài shǒubiǎo shì nǐ de ma?', vt: 'Cái đồng hồ này là của bạn à?' },
+    expand: ['一块手表', '买手表', '手表不走了']
+  },
+  {
+    hanzi: '报纸', pinyin: 'bào zhǐ', hv: 'Báo Chỉ', pos: 'n.', meaning: 'báo (tờ báo)',
+    example: { zh: '这是今天早上的报纸吗？', py: 'Zhè shì jīntiān zǎoshang de bàozhǐ ma?', vt: 'Đây là tờ báo sáng hôm nay à?' },
+    expand: ['一份报纸', '看报纸', '读报纸', '送报纸', '买报纸']
+  },
+  {
+    hanzi: '千', pinyin: 'qiān', hv: 'Thiên', pos: 'num.', meaning: 'nghìn (1000)',
+    example: { zh: '这块手表三千多块钱。', py: 'Zhè kuài shǒubiǎo sān qiān duō kuài qián.', vt: 'Cái đồng hồ này hơn ba nghìn tệ.' },
+    expand: ['一千', '两千', '三千多', '几千']
+  },
+  {
+    hanzi: '送', pinyin: 'sòng', hv: 'Tống', pos: 'v.', meaning: 'giao / tặng / tiễn đưa',
+    example: { zh: '你看，是不是送报纸的来了？', py: 'Nǐ kàn, shì bu shì sòng bàozhǐ de lái le?', vt: 'Bạn xem, người giao báo đến rồi à?' },
+    expand: ['送报纸', '送牛奶', '送给', '我送你吧']
+  },
+  {
+    hanzi: '牛奶', pinyin: 'niú nǎi', hv: 'Ngưu Nãi', pos: 'n.', meaning: 'sữa bò',
+    example: { zh: '不是，是送牛奶的。', py: 'Bú shì, shì sòng niúnǎi de.', vt: 'Không phải, là người giao sữa.' },
+    expand: ['喝牛奶', '热牛奶', '买牛奶', '送牛奶']
+  },
+  {
+    hanzi: '一下', pinyin: 'yī xià', hv: 'Nhất Hạ', pos: 'num.-m.', meaning: 'dùng sau động từ — chỉ hành động ngắn, thử một cái',
+    example: { zh: '我看一下。不是，是送牛奶的。', py: 'Wǒ kàn yí xià. Bú shì, shì sòng niúnǎi de.', vt: 'Tôi xem một cái. Không phải, là người giao sữa.' },
+    expand: ['看一下', '休息一下', '问一下', '说一下']
+  },
+  {
+    hanzi: '房间', pinyin: 'fáng jiān', hv: 'Phòng Gian', pos: 'n.', meaning: 'phòng',
+    example: { zh: '这是谁的房间？', py: 'Zhè shì shéi de fángjiān?', vt: 'Đây là phòng của ai?' },
+    expand: ['我的房间', '一个房间', '房间里']
+  },
+  {
+    hanzi: '丈夫', pinyin: 'zhàng fu', hv: 'Trượng Phu', pos: 'n.', meaning: 'chồng (trang trọng) · 老公 lǎogōng (thân mật)',
+    example: { zh: '这是我和我丈夫的。', py: 'Zhè shì wǒ hé wǒ zhàngfu de.', vt: 'Đây là phòng của tôi và chồng tôi.' },
+    expand: ['我的丈夫', '她的丈夫', '老公 (lǎogōng)']
+  },
+  {
+    hanzi: '妻子', pinyin: 'qī zi', hv: 'Thê Tử', pos: 'n.', meaning: 'vợ (trang trọng) · 老婆 lǎopó (thân mật)',
+    example: { zh: '妻子和丈夫', py: 'Qīzi hé zhàngfu', vt: 'vợ và chồng' },
+    expand: ['我的妻子', '他的妻子', '老婆 (lǎopó)']
+  },
+  {
+    hanzi: '旁边', pinyin: 'páng biān', hv: 'Bàng Biên', pos: 'n.', meaning: 'bên cạnh',
+    example: { zh: '旁边那个小的房间是我女儿的。', py: 'Pángbiān nàge xiǎo de fángjiān shì wǒ nǚér de.', vt: 'Phòng nhỏ bên cạnh là của con gái tôi.' },
+    expand: ['在旁边', '商店旁边', '旁边的那个人']
+  },
+  {
+    hanzi: '真', pinyin: 'zhēn', hv: 'Chân', pos: 'adv.', meaning: 'thật sự / thực là (biểu cảm)',
+    example: { zh: '你女儿的房间真漂亮！', py: 'Nǐ nǚér de fángjiān zhēn piàoliang!', vt: 'Phòng con gái bạn thật đẹp!' },
+    expand: ['真好', '真漂亮', '真大', '真忙']
+  },
+  {
+    hanzi: '粉色', pinyin: 'fěn sè', hv: 'Phấn Sắc', pos: 'n.', meaning: 'màu hồng',
+    example: { zh: '粉色是我女儿最喜欢的颜色。', py: 'Fěnsè shì wǒ nǚér zuì xǐhuan de yánsè.', vt: 'Màu hồng là màu con gái tôi yêu thích nhất.' },
+    expand: ['粉色的', '粉 (adj.)']
+  },
+  {
+    hanzi: '颜色', pinyin: 'yán sè', hv: 'Nhan Sắc', pos: 'n.', meaning: 'màu sắc',
+    example: { zh: '你喜欢什么颜色？', py: 'Nǐ xǐhuan shénme yánsè?', vt: 'Bạn thích màu gì?' },
+    expand: ['什么颜色', '黑色·白色·红色·粉色·绿色·蓝色·紫色·黄色']
+  },
+  {
+    hanzi: '左边', pinyin: 'zuǒ biān', hv: 'Tả Biên', pos: 'n.', meaning: 'bên trái',
+    example: { zh: '左边那个红色的是我的。', py: 'Zuǒbiān nàge hóngsè de shì wǒ de.', vt: 'Cái màu đỏ bên trái là của tôi.' },
+    expand: ['在左边', '左边的房间', '左边那个']
+  },
+  {
+    hanzi: '红色', pinyin: 'hóng sè', hv: 'Hồng Sắc', pos: 'n./adj.', meaning: 'màu đỏ / đỏ',
+    example: { zh: '左边那个红色的杯子是她的。', py: 'Zuǒbiān nàge hóngsè de bēizi shì tā de.', vt: 'Cái cốc màu đỏ bên trái là của cô ấy.' },
+    expand: ['红色的', '红 (adj.)', '我喜欢红色']
+  },
+];
+
+const grammarData = [
+  {
+    num: 1,
+    title: '"的"字短语',
+    en: 'The "的" Phrase',
+    rule: '"的" dùng sau đại từ, tính từ hoặc động từ để tạo cụm danh từ — tương đương "của (ai/cái gì)". Có thể bỏ danh từ trung tâm.',
+    pattern: '代词/形容词/动词 + 的 → (名词)',
+    examples: [
+      { zh: '这块手表是你的。', py: 'Zhè kuài shǒubiǎo shì nǐ de.', vt: 'Cái đồng hồ này là của bạn. (= 你的手表)' },
+      { zh: '这个杯子是昨天买的。', py: 'Zhège bēizi shì zuótiān mǎi de.', vt: 'Cái cốc này mua hôm qua. (= 昨天买的杯子)' },
+      { zh: '左边那个红色的是我的。', py: 'Zuǒbiān nàge hóngsè de shì wǒ de.', vt: 'Cái màu đỏ bên trái là của tôi.' },
+    ],
+    exercise: {
+      label: 'Bài tập: Điền "的" vào chỗ trống',
+      items: [
+        { prefix: '这本书是我', suffix: '。', answer: '的', hint: 'Cuốn sách này là của tôi.' },
+        { prefix: '那个红色', suffix: '手表真漂亮！', answer: '的', hint: 'Cái đồng hồ màu đỏ đó thật đẹp!' },
+        { prefix: '这是送报纸', suffix: '来了。', answer: '的', hint: 'Người giao báo đến rồi.' },
+      ]
+    }
+  },
+  {
+    num: 2,
+    title: '"一下" — Sau động từ',
+    en: 'The Numeral Classifier "一下"',
+    rule: '"一下" dùng sau động từ để chỉ hành động ngắn, thử nhẹ nhàng. Tương đương với dạng trùng điệp AA của động từ. Tân ngữ có thể lược bỏ.',
+    pattern: '动词 + 一下 (+ 宾语)',
+    examples: [
+      { zh: '我看一下。', py: 'Wǒ kàn yí xià.', vt: 'Để tôi xem một cái.' },
+      { zh: '你休息一下吧。', py: 'Nǐ xiūxi yí xià ba.', vt: 'Bạn nghỉ ngơi một chút đi.' },
+      { zh: '我问一下老师。', py: 'Wǒ wèn yí xià lǎoshī.', vt: 'Để tôi hỏi thầy một cái.' },
+    ],
+    exercise: {
+      label: 'Bài tập: Thêm "一下" vào câu đúng chỗ',
+      items: [
+        { prefix: '请你看', suffix: '这个字。', answer: '一下', hint: 'Nhờ bạn xem cái từ này một cái.' },
+        { prefix: '我想问', suffix: '你。', answer: '一下', hint: 'Tôi muốn hỏi bạn một điều.' },
+        { prefix: '我们休息', suffix: '吧。', answer: '一下', hint: 'Chúng ta nghỉ một chút đi.' },
+      ]
+    }
+  },
+  {
+    num: 3,
+    title: '"真" + Tính từ',
+    en: 'The Modal Adverb "真"',
+    rule: '"真 + tính từ" diễn đạt sự cảm thán. Nghĩa là "thật sự, thực là". Tương đương "thật/quá/thực sự" trong tiếng Việt.',
+    pattern: '真 + 形容词！',
+    examples: [
+      { zh: '你真好！', py: 'Nǐ zhēn hǎo!', vt: 'Bạn thật tốt!' },
+      { zh: '今天天气真好！', py: 'Jīntiān tiānqì zhēn hǎo!', vt: 'Thời tiết hôm nay thật đẹp!' },
+      { zh: '你女儿的房间真漂亮！', py: 'Nǐ nǚér de fángjiān zhēn piàoliang!', vt: 'Phòng con gái bạn thật đẹp!' },
+    ],
+    exercise: {
+      label: 'Bài tập: Điền tính từ phù hợp vào "真___"',
+      items: [
+        { prefix: '这个苹果', suffix: '大！', answer: '真', hint: 'Quả táo này thật to!' },
+        { prefix: '今天', suffix: '冷！', answer: '真', hint: 'Hôm nay thật lạnh!' },
+        { prefix: '你的房间', suffix: '漂亮！', answer: '真', hint: 'Phòng của bạn thật đẹp!' },
+      ]
+    }
+  },
+];
+
+const dialogues = [
+  {
+    num: 1,
+    title: '在房间 — Trong phòng',
+    audio: 'audio1.mp3',
+    lines: [
+      { speaker: 'A', zh: '这块手表是你的吗？', py: 'Zhè kuài shǒubiǎo shì nǐ de ma?', vt: 'Cái đồng hồ này là của bạn à?' },
+      { speaker: 'B', zh: '不是我的。是我爸爸的。', py: 'Bú shì wǒ de. Shì wǒ bàba de.', vt: 'Không phải của tôi. Là của bố tôi.' },
+      { speaker: 'A', zh: '多少钱买的？', py: 'Duōshao qián mǎi de?', vt: 'Mua bao nhiêu tiền?' },
+      { speaker: 'B', zh: '三千多块。', py: 'Sān qiān duō kuài.', vt: 'Hơn ba nghìn tệ.' },
+    ]
+  },
+  {
+    num: 2,
+    title: '在家里 — Ở nhà',
+    audio: 'audio2.mp3',
+    lines: [
+      { speaker: 'A', zh: '这是今天早上的报纸吗？', py: 'Zhè shì jīntiān zǎoshang de bàozhǐ ma?', vt: 'Đây là tờ báo sáng hôm nay à?' },
+      { speaker: 'B', zh: '不是，是昨天的。', py: 'Bú shì, shì zuótiān de.', vt: 'Không phải, là của hôm qua.' },
+      { speaker: 'A', zh: '你听，是不是送报纸的来了？', py: 'Nǐ tīng, shì bu shì sòng bàozhǐ de lái le?', vt: 'Bạn nghe xem, có phải người giao báo đến không?' },
+      { speaker: 'B', zh: '我看一下。不是，是送牛奶的。', py: 'Wǒ kàn yí xià. Bú shì, shì sòng niúnǎi de.', vt: 'Để tôi xem một cái. Không phải, là người giao sữa.' },
+    ]
+  },
+  {
+    num: 3,
+    title: '在家里 — Ở nhà (2)',
+    audio: 'audio3.mp3',
+    lines: [
+      { speaker: 'A', zh: '这是谁的房间？', py: 'Zhè shì shéi de fángjiān?', vt: 'Đây là phòng của ai?' },
+      { speaker: 'B', zh: '这是我和我丈夫的，旁边那个小的房间是我女儿的。', py: 'Zhè shì wǒ hé wǒ zhàngfu de, pángbiān nàge xiǎo de fángjiān shì wǒ nǚér de.', vt: 'Đây là phòng của tôi và chồng tôi, phòng nhỏ bên cạnh là của con gái tôi.' },
+      { speaker: 'A', zh: '你女儿的房间真漂亮！都是粉色的。', py: 'Nǐ nǚér de fángjiān zhēn piàoliang! Dōu shì fěnsè de.', vt: 'Phòng con gái bạn thật đẹp! Toàn màu hồng cả.' },
+      { speaker: 'B', zh: '是啊，粉色是我女儿最喜欢的颜色。', py: 'Shì a, fěnsè shì wǒ nǚér zuì xǐhuan de yánsè.', vt: 'Đúng vậy, màu hồng là màu con gái tôi yêu thích nhất.' },
+    ]
+  },
+  {
+    num: 4,
+    title: '在办公室 — Ở văn phòng',
+    audio: 'audio4.mp3',
+    lines: [
+      { speaker: 'A', zh: '你看见我的杯子了吗？', py: 'Nǐ kànjiàn wǒ de bēizi le ma?', vt: 'Bạn có thấy cái cốc của tôi không?' },
+      { speaker: 'B', zh: '这里有几个杯子，哪个是你的？', py: 'Zhèlǐ yǒu jǐ ge bēizi, nǎge shì nǐ de?', vt: 'Ở đây có mấy cái cốc, cái nào là của bạn?' },
+      { speaker: 'A', zh: '左边那个红色的是我的。', py: 'Zuǒbiān nàge hóngsè de shì wǒ de.', vt: 'Cái màu đỏ bên trái là của tôi.' },
+      { speaker: 'B', zh: '给你。', py: 'Gěi nǐ.', vt: 'Đây bạn.' },
+    ]
+  },
+];
+
+// Fill in blank exercises
+const fillExercises = [
+  {
+    id: 'fill1',
+    instruction: '🖊️ Điền từ thích hợp vào chỗ trống',
+    sentences: [
+      { parts: ['外面下雨了，我', '你吧。'], answer: '送', hint: 'Ngoài trời mưa, tôi ___ bạn nhé.' },
+      { parts: ['她在房间里', '牛奶。'], answer: '喝', hint: 'Cô ấy đang ___ sữa trong phòng.' },
+      { parts: ['你女儿的房间', '漂亮！'], answer: '真', hint: 'Phòng con gái bạn ___ đẹp!' },
+      { parts: ['左边那个', '色的是我的。'], answer: '红', hint: 'Cái màu ___ bên trái là của tôi.' },
+      { parts: ['旁边那个小的房间是我', '的。'], answer: '女儿', hint: 'Phòng nhỏ bên cạnh là của ___ tôi.' },
+    ]
+  }
+];
+
+// Arrange exercises
+const arrangeExercises = [
+  {
+    id: 'arr1',
+    instruction: '🔀 Sắp xếp các từ thành câu hoàn chỉnh',
+    items: [
+      { words: ['的', '手表', '是', '你', '这块', '吗'], answer: '这块手表是你的吗', vt: 'Cái đồng hồ này là của bạn à?' },
+      { words: ['红色', '那个', '左边', '是', '的', '我的'], answer: '左边那个红色的是我的', vt: 'Cái màu đỏ bên trái là của tôi.' },
+      { words: ['不是', '是', '来', '送报纸的', '了'], answer: '是不是送报纸的来了', vt: 'Người giao báo đến rồi à?' },
+      { words: ['喜欢', '颜色', '什么', '你'], answer: '你喜欢什么颜色', vt: 'Bạn thích màu gì?' },
+    ]
+  }
+];
+
+// Connect exercises
+const connectExercises = [
+  {
+    id: 'conn1',
+    instruction: '🔗 Nối câu tiếng Trung với nghĩa tiếng Việt tương ứng',
+    pairs: [
+      { left: { zh: '这块手表三千多块。', py: 'Sān qiān duō kuài.' }, right: 'Cái đồng hồ này hơn ba nghìn tệ.' },
+      { left: { zh: '粉色是我最喜欢的颜色。', py: 'Fěnsè shì wǒ zuì xǐhuan de yánsè.' }, right: 'Màu hồng là màu tôi yêu thích nhất.' },
+      { left: { zh: '旁边那个小的房间是我女儿的。', py: 'Pángbiān nàge xiǎo de fángjiān shì wǒ nǚér de.' }, right: 'Phòng nhỏ bên cạnh là của con gái tôi.' },
+      { left: { zh: '我看一下，不是，是送牛奶的。', py: 'Wǒ kàn yí xià, bú shì, shì sòng niúnǎi de.' }, right: 'Tôi xem một cái, không phải, là người giao sữa.' },
+      { left: { zh: '你女儿的房间真漂亮！', py: 'Nǐ nǚér de fángjiān zhēn piàoliang!' }, right: 'Phòng con gái bạn thật đẹp!' },
+      { left: { zh: '你喜欢什么颜色的手机？', py: 'Nǐ xǐhuan shénme yánsè de shǒujī?' }, right: 'Bạn thích điện thoại màu gì?' },
+    ]
+  }
+];
+
+// =========================================================
+// STATE
+// =========================================================
+let fcIndex = 0;
+let fcFlipped = false;
+let matchSelectedLeft = null;
+let matchSelectedRight = null;
+let matchScore = 0;
+let matchMatched = new Set();
+let connSelectedLeft = null;
+let connScore = 0;
+let connMatched = new Set();
+
+// =========================================================
+// INIT
+// =========================================================
+window.onload = function() {
+  buildWarmup();
+  buildVocab();
+  updateFlashcard();
+  buildMatch();
+  buildGrammar();
+  buildDialogue();
+  buildExercises();
+};
+
+// =========================================================
+// NAVIGATION
+// =========================================================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =========================================================
+// WARMUP
+// =========================================================
+function buildWarmup() {
+  const grid = document.getElementById('warmupGrid');
+  warmupWords.forEach((w, i) => {
+    const card = document.createElement('div');
+    card.className = 'word-card';
+    card.style.animationDelay = (i * 0.04) + 's';
+    card.innerHTML = `
+      <span class="emoji">${w.emoji}</span>
+      <span class="hanzi">${w.hanzi}</span>
+      <span class="pinyin">${w.pinyin}</span>
+      <span class="viet">${w.viet}</span>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Build match section
+  const section = document.getElementById('matchSection');
+  const matchWords = warmupWords.slice(0, 8);
+  const emojis = matchWords.map(w => w.emoji);
+  const shuffledEmojis = [...emojis].sort(() => Math.random() - 0.5);
+  
+  let html = `<div class="match-grid">
+    <div class="match-col">`;
+  matchWords.forEach((w, i) => {
+    html += `<div class="match-item" data-type="left" data-index="${i}" onclick="warmupMatch(this)">${w.hanzi}</div>`;
+  });
+  html += `</div><div class="match-col">`;
+  shuffledEmojis.forEach((e, i) => {
+    const orig = emojis.indexOf(e);
+    html += `<div class="match-item match-img-item" data-type="right" data-orig="${orig}" onclick="warmupMatch(this)"><span>${e}</span><span style="font-size:13px;color:#888">${matchWords[orig].viet}</span></div>`;
+  });
+  html += `</div></div>`;
+  section.innerHTML = html;
+}
+
+let warmupLeft = null;
+function warmupMatch(el) {
+  if (el.classList.contains('matched')) return;
+  if (el.dataset.type === 'left') {
+    document.querySelectorAll('.match-item[data-type="left"]').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    warmupLeft = el;
+    checkWarmupMatch();
+  } else {
+    if (!warmupLeft) return;
+    const leftIdx = parseInt(warmupLeft.dataset.index);
+    const rightOrig = parseInt(el.dataset.orig);
+    if (leftIdx === rightOrig) {
+      warmupLeft.classList.remove('selected');
+      warmupLeft.classList.add('matched');
+      el.classList.add('matched');
+      warmupLeft = null;
+    } else {
+      el.classList.add('wrong');
+      setTimeout(() => el.classList.remove('wrong'), 500);
+      warmupLeft.classList.remove('selected');
+      warmupLeft = null;
+    }
+  }
+}
+function checkWarmupMatch() {}
+
+// =========================================================
+// VOCAB
+// =========================================================
+function buildVocab() {
+  const list = document.getElementById('vocabList');
+  vocabData.forEach((v, i) => {
+    const div = document.createElement('div');
+    div.className = 'vocab-item';
+    div.style.animationDelay = (i * 0.08) + 's';
+    div.innerHTML = `
+      <div class="vocab-header">
+        <div class="vocab-hanzi">${v.hanzi}</div>
+        <div class="vocab-info">
+          <div class="vocab-pinyin">${v.pinyin}</div>
+          <div class="vocab-hv">☞ ${v.hv}</div>
+          <div><span class="vocab-pos">${v.pos}</span></div>
+          <div class="vocab-meaning">${v.meaning}</div>
+        </div>
+      </div>
+      <div class="vocab-example">
+        <p>${v.example.zh}</p>
+        <p class="ex-pinyin">${v.example.py}</p>
+        <p class="ex-viet">${v.example.vt}</p>
+      </div>
+      <div class="vocab-expand">
+        <span class="vocab-expand-label">MỞ RỘNG</span>
+        ${v.expand.map(e => `<span class="expand-tag">${e}</span>`).join('')}
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+// =========================================================
+// FLASHCARD
+// =========================================================
+function updateFlashcard() {
+  const card = flashcardData[fcIndex];
+  document.getElementById('fcHanzi').textContent = card.hanzi;
+  document.getElementById('fcPinyin').textContent = card.pinyin;
+  document.getElementById('fcPos').textContent = card.pos;
+  document.getElementById('fcMeaning').innerHTML = card.meaning + `<br><small style="color:#999;font-size:13px">Hán Việt: ${card.hv}</small>`;
+  document.getElementById('fcCurrent').textContent = fcIndex + 1;
+  document.getElementById('fcTotal').textContent = flashcardData.length;
+  const pct = ((fcIndex + 1) / flashcardData.length * 100).toFixed(0);
+  document.getElementById('fcProgressBar').style.width = pct + '%';
+  
+  const mainCard = document.getElementById('mainCard');
+  mainCard.classList.remove('flipped');
+  fcFlipped = false;
+}
+
+function flipCard() {
+  const mainCard = document.getElementById('mainCard');
+  fcFlipped = !fcFlipped;
+  mainCard.classList.toggle('flipped', fcFlipped);
+}
+
+function nextCard() {
+  fcIndex = (fcIndex + 1) % flashcardData.length;
+  updateFlashcard();
+}
+
+function prevCard() {
+  fcIndex = (fcIndex - 1 + flashcardData.length) % flashcardData.length;
+  updateFlashcard();
+}
+
+// =========================================================
+// WORD MATCH GAME
+// =========================================================
+function buildMatch() {
+  const shuffled = [...matchPairs].sort(() => Math.random() - 0.5);
+  const rightShuffled = [...matchPairs.map(p => p.viet)].sort(() => Math.random() - 0.5);
+  
+  const leftEl = document.getElementById('matchLeft');
+  const rightEl = document.getElementById('matchRight');
+  leftEl.innerHTML = '';
+  rightEl.innerHTML = '';
+  
+  shuffled.forEach((p, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'match-chip';
+    chip.dataset.hanzi = p.hanzi;
+    chip.dataset.side = 'left';
+    chip.textContent = p.hanzi;
+    chip.onclick = () => matchClick(chip);
+    leftEl.appendChild(chip);
+  });
+  
+  rightShuffled.forEach((v, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'match-chip right-side';
+    chip.dataset.viet = v;
+    chip.dataset.side = 'right';
+    chip.textContent = v;
+    chip.onclick = () => matchClick(chip);
+    rightEl.appendChild(chip);
+  });
+
+  document.getElementById('matchTotal').textContent = matchPairs.length;
+  matchScore = 0;
+  matchMatched.clear();
+  matchSelectedLeft = null;
+  matchSelectedRight = null;
+  document.getElementById('matchScore').textContent = 0;
+  document.getElementById('matchCompleteMsg').classList.remove('show');
+}
+
+function matchClick(chip) {
+  if (chip.classList.contains('matched')) return;
+  
+  if (chip.dataset.side === 'left') {
+    document.querySelectorAll('.match-chip[data-side="left"]').forEach(c => c.classList.remove('selected'));
+    chip.classList.add('selected');
+    matchSelectedLeft = chip;
+  } else {
+    document.querySelectorAll('.match-chip[data-side="right"]').forEach(c => c.classList.remove('selected'));
+    chip.classList.add('selected');
+    matchSelectedRight = chip;
+  }
+  
+  if (matchSelectedLeft && matchSelectedRight) {
+    const hanzi = matchSelectedLeft.dataset.hanzi;
+    const viet = matchSelectedRight.dataset.viet;
+    const correct = matchPairs.find(p => p.hanzi === hanzi && p.viet === viet);
+    
+    if (correct) {
+      matchSelectedLeft.classList.remove('selected');
+      matchSelectedRight.classList.remove('selected');
+      matchSelectedLeft.classList.add('matched');
+      matchSelectedRight.classList.add('matched');
+      matchScore++;
+      document.getElementById('matchScore').textContent = matchScore;
+      if (matchScore === matchPairs.length) {
+        document.getElementById('matchCompleteMsg').classList.add('show');
+      }
+    } else {
+      matchSelectedLeft.classList.add('wrong');
+      matchSelectedRight.classList.add('wrong');
+      setTimeout(() => {
+        matchSelectedLeft.classList.remove('selected', 'wrong');
+        matchSelectedRight.classList.remove('selected', 'wrong');
+      }, 600);
+    }
+    matchSelectedLeft = null;
+    matchSelectedRight = null;
+  }
+}
+
+function restartMatch() { buildMatch(); }
+
+// =========================================================
+// GRAMMAR
+// =========================================================
+function buildGrammar() {
+  const container = document.getElementById('grammarContent');
+  grammarData.forEach((g, gi) => {
+    const div = document.createElement('div');
+    div.className = 'grammar-block';
+    div.style.animationDelay = (gi * 0.1) + 's';
+    
+    const exItems = g.exercise.items.map((item, idx) => `
+      <div class="fill-row">
+        <span>${item.prefix}</span>
+        <input class="fill-blank" id="g${gi}i${idx}" type="text" placeholder="___">
+        <span>${item.suffix}</span>
+        <span style="font-size:12px;color:#bbb;margin-left:4px">(${item.hint})</span>
+      </div>
+    `).join('');
+
+    div.innerHTML = `
+      <div class="grammar-header">
+        <div class="grammar-num">${g.num}</div>
+        <div>
+          <h3>${g.title}</h3>
+          <p>${g.en}</p>
+        </div>
+      </div>
+      <div class="grammar-body">
+        <div class="grammar-rule">${g.rule}</div>
+        <div class="grammar-pattern">${g.pattern}</div>
+        <div class="grammar-examples">
+          ${g.examples.map((ex, i) => `
+            <div class="ex-row">
+              <div class="ex-num">${i+1}</div>
+              <div class="ex-content">
+                <div class="zh">${ex.zh}</div>
+                <div class="py">${ex.py}</div>
+                <div class="vt">${ex.vt}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="exercise-block">
+          <div class="ex-label">✏️ ${g.exercise.label}</div>
+          ${exItems}
+          <div style="display:flex;align-items:center;gap:10px;margin-top:14px">
+            <button class="check-ex-btn" onclick="checkGrammarEx(${gi})">Kiểm tra</button>
+            <button class="btn-reset" onclick="resetGrammarEx(${gi})">Làm lại</button>
+          </div>
+          <div class="ex-feedback" id="gfeedback${gi}"></div>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function checkGrammarEx(gi) {
+  const g = grammarData[gi];
+  let correct = 0;
+  g.exercise.items.forEach((item, idx) => {
+    const input = document.getElementById(`g${gi}i${idx}`);
+    if (input.value.trim() === item.answer) {
+      input.classList.add('correct');
+      input.classList.remove('wrong');
+      correct++;
+    } else {
+      input.classList.add('wrong');
+      input.classList.remove('correct');
+    }
+  });
+  const fb = document.getElementById(`gfeedback${gi}`);
+  fb.classList.add('show');
+  if (correct === g.exercise.items.length) {
+    fb.className = 'ex-feedback show correct';
+    fb.textContent = `🎉 Xuất sắc! Tất cả ${correct}/${g.exercise.items.length} câu đúng!`;
+  } else {
+    fb.className = 'ex-feedback show wrong';
+    fb.textContent = `Đúng ${correct}/${g.exercise.items.length}. Xem lại các ô đỏ nhé!`;
+  }
+}
+
+function resetGrammarEx(gi) {
+  const g = grammarData[gi];
+  g.exercise.items.forEach((_, idx) => {
+    const input = document.getElementById(`g${gi}i${idx}`);
+    input.value = '';
+    input.classList.remove('correct', 'wrong');
+  });
+  const fb = document.getElementById(`gfeedback${gi}`);
+  fb.className = 'ex-feedback';
+}
+
+// =========================================================
+// DIALOGUE
+// =========================================================
+function buildDialogue() {
+  const container = document.getElementById('dialogueContent');
+  dialogues.forEach((d, di) => {
+    const div = document.createElement('div');
+    div.className = 'dialogue-block';
+    div.style.animationDelay = (di * 0.1) + 's';
+    
+    const bubbles = d.lines.map((line, li) => {
+      const isRight = line.speaker === 'A';
+      return `
+        <div class="chat-bubble ${isRight ? 'right' : ''}" style="animation-delay:${li*0.1}s">
+          <div class="avatar ${line.speaker.toLowerCase()}">${line.speaker === 'A' ? '👩' : '👨'}</div>
+          <div class="bubble-content">
+            <div class="bubble-zh">${line.zh}</div>
+            <div class="bubble-py">${line.py}</div>
+            <div class="bubble-vt">${line.vt}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    
+    div.innerHTML = `
+      <div class="dialogue-header">
+        <span>Bài khóa ${d.num}: ${d.title}</span>
+        <button class="audio-btn" onclick="playAudio('audio${di}', this, ${d.num})" id="audiobtn${di}">
+          🔊 Nghe bài ${d.num}
+        </button>
+      </div>
+      <audio id="audio${di}" src="${d.audio}"></audio>
+      <div class="chat-area">${bubbles}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function playAudio(audioId, btn, num) {
+  // Dừng tất cả audio đang phát và reset nút
+  document.querySelectorAll('audio').forEach(a => { a.pause(); a.currentTime = 0; });
+  document.querySelectorAll('.audio-btn').forEach((b, i) => {
+    b.classList.remove('playing');
+    b.textContent = `🔊 Nghe bài ${i + 1}`;
+  });
+
+  const audio = document.getElementById(audioId);
+  if (audio) {
+    audio.play().then(() => {
+      btn.classList.add('playing');
+      btn.textContent = `⏸ Đang phát bài ${num}...`;
+      audio.onended = () => {
+        btn.classList.remove('playing');
+        btn.textContent = `🔁 Nghe lại bài ${num}`;
+      };
+      audio.onerror = () => {
+        btn.classList.remove('playing');
+        btn.textContent = `⚠️ Không tìm thấy audio${num}.mp3`;
+      };
+    }).catch(() => {
+      btn.classList.remove('playing');
+      btn.textContent = `⚠️ Không tìm thấy audio${num}.mp3`;
+    });
+  }
+}
+
+// =========================================================
+// EXERCISES
+// =========================================================
+function buildExercises() {
+  const container = document.getElementById('exerciseContent');
+
+  // ---- FILL IN THE BLANK ----
+  const fillCard = document.createElement('div');
+  fillCard.className = 'ex-card';
+  let fillHTML = `
+    <div class="ex-card-header">
+      <span class="ex-type-badge">Điền từ</span>
+      <h3>Điền từ thích hợp vào chỗ trống</h3>
+    </div>
+    <div class="ex-card-body">
+  `;
+  
+  const fe = fillExercises[0];
+  fe.sentences.forEach((s, i) => {
+    fillHTML += `
+      <div style="margin-bottom:20px">
+        <div class="fill-sentence">
+          <span>${i+1}.</span>
+          <span>${s.parts[0]}</span>
+          <input class="fill-input" id="fill${i}" type="text" placeholder="___" data-answer="${s.answer}">
+          <span>${s.parts[1]}</span>
+        </div>
+        <div style="font-size:12px;color:#aaa;margin-left:20px">${s.hint}</div>
+      </div>
+    `;
+  });
+  
+  fillHTML += `
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn-check" onclick="checkFill()">✓ Kiểm tra</button>
+        <button class="btn-reset" onclick="resetFill()">Làm lại</button>
+      </div>
+      <div class="result-msg" id="fillResult"></div>
+    </div>
+  `;
+  fillCard.innerHTML = fillHTML;
+  container.appendChild(fillCard);
+
+  // ---- ARRANGE ----
+  const arrCard = document.createElement('div');
+  arrCard.className = 'ex-card';
+  let arrHTML = `
+    <div class="ex-card-header">
+      <span class="ex-type-badge">Sắp xếp</span>
+      <h3>Sắp xếp các từ thành câu hoàn chỉnh</h3>
+    </div>
+    <div class="ex-card-body">
+  `;
+  
+  arrangeExercises[0].items.forEach((item, i) => {
+    const shuffled = [...item.words].sort(() => Math.random() - 0.5);
+    arrHTML += `
+      <div style="margin-bottom:28px">
+        <div style="font-size:13px;color:#888;margin-bottom:8px">${i+1}. ${item.vt}</div>
+        <div class="arrange-words" id="arrWords${i}">
+          ${shuffled.map((w,wi) => `<div class="arrange-chip" data-word="${w}" data-qi="${i}" data-wi="${wi}" onclick="arrClick(this)">${w}</div>`).join('')}
+        </div>
+        <div class="answer-slots" id="arrSlots${i}" onclick="arrSlotClick(event, ${i})"></div>
+        <div style="font-size:12px;color:#bbb">答案: ${item.answer}</div>
+      </div>
+    `;
+  });
+  
+  arrHTML += `
+      <div style="display:flex;gap:10px">
+        <button class="btn-check" onclick="checkArr()">✓ Kiểm tra</button>
+        <button class="btn-reset" onclick="resetArr()">Làm lại</button>
+      </div>
+      <div class="result-msg" id="arrResult"></div>
+    </div>
+  `;
+  arrCard.innerHTML = arrHTML;
+  container.appendChild(arrCard);
+
+  // ---- CONNECT ----
+  const connCard = document.createElement('div');
+  connCard.className = 'ex-card';
+  const ce = connectExercises[0];
+  const leftItems = ce.pairs;
+  const rightItems = [...ce.pairs.map(p => p.right)].sort(() => Math.random() - 0.5);
+  
+  let connHTML = `
+    <div class="ex-card-header">
+      <span class="ex-type-badge">Nối câu</span>
+      <h3>Nối câu tiếng Trung với nghĩa tiếng Việt</h3>
+    </div>
+    <div class="ex-card-body">
+      <div class="connect-pairs">
+        <div class="connect-col">
+          ${leftItems.map((p, i) => `
+            <div class="connect-item" data-side="left" data-idx="${i}" onclick="connClick(this)">
+              <div class="zh">${p.left.zh}</div>
+              <div class="detail">${p.left.py}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="connect-col">
+          ${rightItems.map((r, i) => `
+            <div class="connect-item" data-side="right" data-viet="${r}" onclick="connClick(this)">
+              <div class="zh" style="font-family:var(--font-body);font-size:14px">${r}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="match-complete-msg" id="connCompleteMsg">🎉 Hoàn thành! Tất cả đều đúng!</div>
+    </div>
+  `;
+  connCard.innerHTML = connHTML;
+  container.appendChild(connCard);
+}
+
+// Fill check
+function checkFill() {
+  const fe = fillExercises[0];
+  let correct = 0;
+  fe.sentences.forEach((s, i) => {
+    const input = document.getElementById(`fill${i}`);
+    if (input.value.trim() === s.answer) {
+      input.classList.add('correct');
+      input.classList.remove('incorrect');
+      correct++;
+    } else {
+      input.classList.add('incorrect');
+      input.classList.remove('correct');
+    }
+  });
+  const res = document.getElementById('fillResult');
+  res.classList.add('show');
+  if (correct === fe.sentences.length) {
+    res.className = 'result-msg show correct';
+    res.textContent = `🎉 Xuất sắc! ${correct}/${fe.sentences.length} câu đúng!`;
+  } else {
+    res.className = 'result-msg show partial';
+    res.textContent = `Đúng ${correct}/${fe.sentences.length}. Xem lại các ô đỏ!`;
+  }
+}
+
+function resetFill() {
+  fillExercises[0].sentences.forEach((_, i) => {
+    const input = document.getElementById(`fill${i}`);
+    input.value = '';
+    input.classList.remove('correct', 'incorrect');
+  });
+  const res = document.getElementById('fillResult');
+  res.classList.remove('show');
+}
+
+// Arrange
+function arrClick(chip) {
+  if (chip.classList.contains('selected')) return;
+  chip.classList.add('selected');
+  const qi = chip.dataset.qi;
+  const slots = document.getElementById(`arrSlots${qi}`);
+  const slot = document.createElement('div');
+  slot.className = 'answer-slot';
+  slot.textContent = chip.dataset.word;
+  slot.dataset.word = chip.dataset.word;
+  slot.dataset.srcId = chip.id || (chip.dataset.word + qi);
+  slot.dataset.qi = qi;
+  slots.appendChild(slot);
+}
+
+function arrSlotClick(e, qi) {
+  const slot = e.target.closest('.answer-slot');
+  if (!slot) return;
+  slot.remove();
+  // re-enable source chip
+  const word = slot.dataset.word;
+  const wordsDiv = document.getElementById(`arrWords${qi}`);
+  wordsDiv.querySelectorAll('.arrange-chip').forEach(c => {
+    if (c.dataset.word === word && c.classList.contains('selected')) {
+      c.classList.remove('selected');
+    }
+  });
+}
+
+function checkArr() {
+  const items = arrangeExercises[0].items;
+  let correct = 0;
+  items.forEach((item, i) => {
+    const slots = document.getElementById(`arrSlots${i}`);
+    const words = [...slots.querySelectorAll('.answer-slot')].map(s => s.dataset.word);
+    const ans = words.join('');
+    if (ans === item.answer) correct++;
+  });
+  const res = document.getElementById('arrResult');
+  res.classList.add('show');
+  if (correct === items.length) {
+    res.className = 'result-msg show correct';
+    res.textContent = `🎉 Xuất sắc! ${correct}/${items.length} câu đúng!`;
+  } else {
+    res.className = 'result-msg show partial';
+    res.textContent = `Đúng ${correct}/${items.length}. Thử lại nhé!`;
+  }
+}
+
+function resetArr() {
+  arrangeExercises[0].items.forEach((_, i) => {
+    document.getElementById(`arrSlots${i}`).innerHTML = '';
+    document.getElementById(`arrWords${i}`).querySelectorAll('.arrange-chip').forEach(c => c.classList.remove('selected'));
+  });
+  document.getElementById('arrResult').classList.remove('show');
+}
+
+// Connect
+let connLeft = null;
+function connClick(chip) {
+  if (chip.classList.contains('matched')) return;
+  const side = chip.dataset.side;
+  
+  if (side === 'left') {
+    document.querySelectorAll('.connect-item[data-side="left"]').forEach(c => c.classList.remove('selected'));
+    chip.classList.add('selected');
+    connLeft = chip;
+  } else {
+    if (!connLeft) return;
+    document.querySelectorAll('.connect-item[data-side="right"]').forEach(c => c.classList.remove('selected'));
+    chip.classList.add('selected');
+    
+    const leftIdx = parseInt(connLeft.dataset.idx);
+    const correctRight = connectExercises[0].pairs[leftIdx].right;
+    const chipRight = chip.dataset.viet;
+    
+    if (correctRight === chipRight) {
+      connLeft.classList.remove('selected');
+      chip.classList.remove('selected');
+      connLeft.classList.add('matched');
+      chip.classList.add('matched');
+      connScore++;
+      if (connScore === connectExercises[0].pairs.length) {
+        document.getElementById('connCompleteMsg').classList.add('show');
+      }
+    } else {
+      connLeft.classList.add('wrong');
+      chip.classList.add('wrong');
+      setTimeout(() => {
+        connLeft.classList.remove('selected', 'wrong');
+        chip.classList.remove('selected', 'wrong');
+      }, 600);
+    }
+    connLeft = null;
+  }
+}
+</script>
+</body>
+</html>
